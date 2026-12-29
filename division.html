@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NWP Engineering Department | Division</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Serif+Sinhala:wght@500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css?v=27">
+    <style>
+        body {
+            background-color: var(--bg-canvas);
+            background-image: none;
+        }
+        .division-container {
+            max-width: 1260px;
+            margin: 32px auto;
+            padding: 0 24px;
+        }
+        .division-header {
+            background: var(--primary-blue);
+            color: white;
+            padding: 36px 32px;
+            border-radius: 10px;
+            border-bottom: 4px solid var(--accent-gold);
+            margin-bottom: 32px;
+            box-shadow: 0 4px 16px rgba(18, 35, 64, 0.14);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .division-header.has-banner {
+            min-height: 360px;
+            align-items: flex-end;
+            padding: 36px;
+        }
+        .division-header-content {
+            position: relative;
+            z-index: 1;
+        }
+        #divLogoContainer {
+            width: 150px;
+            height: 104px;
+            border-radius: 8px;
+            border: 3px solid var(--accent-gold);
+            overflow: hidden;
+            background: white;
+            flex-shrink: 0;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+        }
+        #divLogoImg {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: white;
+        }
+        .division-header h1 {
+            font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+            margin-bottom: 8px;
+            color: #ffffff;
+            font-family: var(--font-serif);
+            letter-spacing: 0.3px;
+            font-weight: 700;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+        .division-header p {
+            font-size: 1.1rem;
+            opacity: 0.92;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .division-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+        }
+        .info-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(18, 35, 64, 0.05);
+            border: 1px solid #d5dde8;
+            position: relative;
+            overflow: hidden;
+        }
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: var(--primary-blue);
+            border-bottom: 1px solid var(--accent-gold);
+        }
+        .info-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 22px;
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .info-card h3 i {
+            color: var(--accent-gold);
+            font-size: 1.25rem;
+            background: var(--primary-blue);
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .staff-card {
+            display: flex;
+            align-items: center;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 0;
+            border: 1px solid #dce3ec;
+            box-shadow: 0 1px 4px rgba(18, 35, 64, 0.03);
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        #staffContainer {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+        }
+
+        .staff-card:hover {
+            box-shadow: 0 4px 12px rgba(18, 35, 64, 0.08);
+            border-color: var(--primary-blue);
+            background: #ffffff;
+        }
+        .staff-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-right: 20px;
+            border: 3px solid white;
+            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+            object-fit: cover;
+            object-position: top center;
+            flex-shrink: 0;
+        }
+        .staff-details h4 {
+            color: var(--portal-dark);
+            margin-bottom: 5px;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        .staff-details .designation {
+            color: var(--portal-blue);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: inline-block;
+            background: rgba(29, 78, 216, 0.08);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        .staff-details .phone {
+            color: #64748b;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        @media(max-width: 1279px) {
+            .division-container {
+                margin: 28px auto;
+                padding: 0 20px;
+            }
+            .division-header h1 {
+                font-size: 2.7rem;
+            }
+        }
+        @media(max-width: 992px) {
+            .division-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .division-header {
+                padding: 30px 20px;
+                text-align: center;
+                flex-direction: column;
+            }
+            .division-header.has-banner {
+                min-height: 280px;
+                padding: 30px 20px;
+                align-items: center;
+            }
+            .division-header h1 {
+                font-size: 2.2rem;
+            }
+            #staffContainer {
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            }
+        }
+        @media(max-width: 576px) {
+            .division-container {
+                margin: 18px auto;
+                padding: 0 14px;
+            }
+            .division-header {
+                padding: 22px 16px;
+                border-radius: 14px;
+                margin-bottom: 22px;
+            }
+            .division-header.has-banner {
+                min-height: 220px;
+                padding: 22px 16px;
+            }
+            .division-header h1 {
+                font-size: 1.75rem;
+                letter-spacing: 1px;
+            }
+            #divLogoContainer {
+                width: 120px;
+                height: 84px;
+            }
+            .info-card {
+                padding: 20px 16px;
+                border-radius: 14px;
+            }
+            .info-card h3 {
+                font-size: 1.35rem;
+                gap: 10px;
+            }
+            #staffContainer {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            .staff-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 16px;
+            }
+            .staff-photo {
+                margin-right: 0;
+                margin-bottom: 14px;
+            }
+            .staff-details h4 {
+                font-size: 1.12rem;
+            }
+            .div-contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .div-quick-switcher {
+                padding: 14px;
+            }
+        }
+        .header-flex {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            width: 100%;
+        }
+        .division-header-content {
+            text-align: left;
+        }
+        @media(max-width: 992px) {
+            .header-flex {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+                justify-content: center;
+            }
+            .division-header-content {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top utility bar: Lang, Search, Login -->
+    <div class="top-utility-bar">
+        <div class="container utility-container">
+            <div class="lang-selector" id="langSwitcher">
+                <a href="#" class="active" data-lang="en">English</a> | 
+                <a href="#" data-lang="si">සිංහල</a> | 
+                <a href="#" data-lang="ta">தமிழ்</a>
+            </div>
+            
+            <div class="utility-right">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search ..." data-i18n-placeholder="placeholder_search">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Branding Header -->
+    <header class="branding-header">
+        <div class="container branding-container" onclick="window.location.href='index.html'" style="cursor:pointer;">
+            <div class="all-logos">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Emblem_of_Sri_Lanka.svg/1200px-Emblem_of_Sri_Lanka.svg.png" alt="National Logo" class="emblem" onerror="this.src='logo2.jpg'">
+                <img src="Nwp_sri_lanka.jpg" alt="Provincial Logo" class="emblem">
+                <img src="office logo-Model.jpg.jpeg" alt="Department Logo" class="emblem dept-logo" onerror="this.src='logo2.jpg'">
+            </div>
+            
+            <div class="department-titles">
+                <h1 class="eng-title">NWP ENGINEERING DEPARTMENT</h1>
+                <h2 class="sin-title">වයඹ ඉංජිනේරු දෙපාර්තමේන්තුව</h2>
+                <h3 class="tam-title">வடமேல் பொறியியல் திணைக்களம்</h3>
+            </div>
+        </div>
+    </header>
+
+    <!-- Horizontal Navigation Panel -->
+    <nav class="horizontal-nav">
+        <div class="container">
+            <div class="hamburger">
+                <i class="fas fa-bars"></i> Menu
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                <li class="dropdown">
+                    <a href="#"><span data-i18n="nav_about">About Us</span> <i class="fas fa-caret-down"></i></a>
+                    <ul class="dropdown-content">
+                        <li><a href="index.html?open=overview" data-i18n="nav_about_overview">Overview / Description</a></li>
+                        <li><a href="index.html?open=orgchart" data-i18n="nav_about_orgchart">Organization Chart</a></li>
+                        <li><a href="index.html?open=objectives" data-i18n="nav_about_objectives">Purpose & Objectives</a></li>
+                        <li><a href="index.html?open=achievements" data-i18n="nav_about_achievements">Achievements</a></li>
+                        <li><a href="index.html?open=citizen" data-i18n="nav_about_citizen">Citizen Chart</a></li>
+                        <li><a href="index.html?open=staff" data-i18n="nav_about_staff">Staff Details</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="active"><span data-i18n="nav_divisions">Divisions</span> <i class="fas fa-caret-down"></i></a>
+                    <ul class="dropdown-content">
+                        <li><a href="division.html?id=head-office" data-i18n="div_head_office">Head Office</a></li>
+                        <li><a href="division.html?id=kurunegala" data-i18n="div_kurunegala">Kurunegala</a></li>
+                        <li><a href="division.html?id=kuliyapitiya" data-i18n="div_kuliyapitiya">Kuliyapitiya</a></li>
+                        <li><a href="division.html?id=maho" data-i18n="div_maho">Maho</a></li>
+                        <li><a href="division.html?id=ridigama" data-i18n="div_ridigama">Ridigama</a></li>
+                        <li><a href="division.html?id=wariyapola" data-i18n="div_wariyapola">Wariyapola</a></li>
+                        <li class="division-07-item"><a href="division.html?id=puttalam" data-i18n="div_puttalam">Puttalam</a></li>
+                        <li><a href="division.html?id=wennappuwa" data-i18n="div_wennappuwa">Wennappuwa</a></li>
+                    </ul>
+                </li>
+                <li><a href="index.html?open=services" data-i18n="nav_services">Services</a></li>
+                <li><a href="index.html?open=procurement" data-i18n="nav_procurement">Procurement Notices</a></li>
+                <li class="dropdown">
+                    <a href="#"><span data-i18n="nav_downloads">Downloads</span> <i class="fas fa-caret-down"></i></a>
+                    <ul class="dropdown-content">
+                        <li><a href="index.html?open=dl-rate_books" data-i18n="dl_rate_books">Rate Books</a></li>
+                        <li><a href="index.html?open=dl-type_plans" data-i18n="dl_type_plans">Type Plans</a></li>
+                        <li><a href="index.html?open=dl-progress_reports" data-i18n="dl_progress_reports">Progress Reports</a></li>
+                        <li><a href="index.html?open=dl-rti" data-i18n="dl_rti_act">Right to Information Act</a></li>
+                    </ul>
+                </li>
+                 <li><a href="index.html#contact" data-i18n="nav_contact">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="division-container">
+        
+        <div class="division-header">
+            <div class="header-flex">
+                <div id="divLogoContainer" style="display: none;">
+                    <img id="divLogoImg" src="" alt="Division Logo">
+                </div>
+                 <div class="division-header-content">
+                    <h1 id="divName" style="margin: 0; line-height: 1.2;">Division Name</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="division-grid">
+            <!-- Official Contact Information -->
+            <div class="info-card" id="divisionContactCard">
+                <h3><i class="fas fa-address-card"></i> <span data-i18n="lbl_contact_info">Contact Information</span></h3>
+                <div class="div-contact-grid">
+                    <div class="div-contact-item" id="divAddressRow">
+                        <div class="div-contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <div class="div-contact-label" data-i18n="lbl_address">Address</div>
+                            <div class="div-contact-val" id="divAddressText">-</div>
+                        </div>
+                    </div>
+                    <div class="div-contact-item">
+                        <div class="div-contact-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div>
+                            <div class="div-contact-label" data-i18n="lbl_phone">Phone</div>
+                            <div class="div-contact-val" id="divPhoneText">-</div>
+                        </div>
+                    </div>
+                    <div class="div-contact-item" id="divFaxRow" style="display: none;">
+                        <div class="div-contact-icon"><i class="fas fa-fax"></i></div>
+                        <div>
+                            <div class="div-contact-label" data-i18n="lbl_fax">Fax</div>
+                            <div class="div-contact-val" id="divFaxText">-</div>
+                        </div>
+                    </div>
+                    <div class="div-contact-item">
+                        <div class="div-contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <div class="div-contact-label" data-i18n="lbl_email">Email Address</div>
+                            <div class="div-contact-val" id="divEmailText">-</div>
+                        </div>
+                    </div>
+                    <div class="div-contact-item div-contact-item-wide">
+                        <div class="div-contact-icon"><i class="fas fa-user-tie"></i></div>
+                        <div>
+                            <div class="div-contact-label" data-i18n="lbl_key_staff_roles">Key Staff</div>
+                            <div class="div-contact-val" id="divKeyStaffRolesText">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Staff -->
+            <div class="info-card">
+                <h3><i class="fas fa-users"></i> <span data-i18n="lbl_key_staff">Key Staff</span></h3>
+                
+                <div id="staffContainer">
+                    <!-- Dynamic staff cards populated by script -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Switch Strip Across All Offices -->
+        <div class="div-quick-switcher" id="divisionQuickSwitcher">
+            <span class="div-qs-title"><i class="fas fa-building"></i> <span data-i18n="lbl_office_directory">Official Office Directory</span>:</span>
+            <div class="div-qs-links">
+                <a href="division.html?id=head-office" data-slug="head-office" data-i18n="div_head_office">Head Office</a>
+                <a href="division.html?id=kurunegala" data-slug="kurunegala" data-i18n="div_kurunegala">Kurunegala</a>
+                <a href="division.html?id=kuliyapitiya" data-slug="kuliyapitiya" data-i18n="div_kuliyapitiya">Kuliyapitiya</a>
+                <a href="division.html?id=wariyapola" data-slug="wariyapola" data-i18n="div_wariyapola">Wariyapola</a>
+                <a href="division.html?id=ridigama" data-slug="ridigama" data-i18n="div_ridigama">Ridigama</a>
+                <a href="division.html?id=maho" data-slug="maho" data-i18n="div_maho">Maho</a>
+                <a href="division.html?id=wennappuwa" data-slug="wennappuwa" data-i18n="div_wennappuwa">Wennappuwa</a>
+                <a href="division.html?id=puttalam" data-slug="puttalam" data-i18n="div_puttalam">Puttalam</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer" style="margin-top: 50px;">
+        <div class="container footer-grid">
+            <div class="footer-box">
+                <h4 data-i18n="footer_divs">Divisions Links</h4>
+                <ul class="footer-list">
+                    <li><a href="division.html?id=head-office" data-i18n="div_head_office">Head Office</a></li>
+                    <li><a href="division.html?id=kurunegala" data-i18n="div_kurunegala_div">Kurunegala Division</a></li>
+                    <li><a href="division.html?id=kuliyapitiya" data-i18n="div_kuliyapitiya_div">Kuliyapitiya Division</a></li>
+                    <li><a href="division.html?id=maho" data-i18n="div_maho_div">Maho Division</a></li>
+                    <li><a href="division.html?id=ridigama" data-i18n="div_ridigama_div">Ridigama Division</a></li>
+                    <li><a href="division.html?id=wariyapola" data-i18n="div_wariyapola_div">Wariyapola Division</a></li>
+                    <li class="division-07-item"><a href="division.html?id=puttalam" data-i18n="div_puttalam_div">Puttalam Division</a></li>
+                    <li><a href="division.html?id=wennappuwa" data-i18n="div_wennappuwa_div">Wennappuwa Division</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-box">
+                <h4 data-i18n="footer_contact">Contact Us</h4>
+                <ul class="footer-list footer-contact-list">
+                    <li id="footerContactAddress"><i class="fas fa-map-marker-alt"></i> <span>NWP Engineering Department, 2nd Floor, 3rd Block (Mihisara Building), Provincial Council Office Complex, Kurunegala</span></li>
+                    <li id="footerContactPhone"><i class="fas fa-phone"></i> <a href="tel:0372222057">037-2222057</a></li>
+                    <li id="footerContactFax"><i class="fas fa-fax"></i> <span>037-2223186</span></li>
+                    <li id="footerContactEmail"><i class="fas fa-envelope"></i> <a href="mailto:info@engdept.nw.gov.lk">info@engdept.nw.gov.lk</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-box map-box">
+                <h4 data-i18n="footer_map">Location Map</h4>
+                <div class="map-placeholder">
+                    <iframe id="footerContactMap" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126490.13327670732!2d80.28841443690623!3d7.494747385966427!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae33a1e944b419b%3A0xe542385cc820b924!2sKurunegala!5e0!3m2!1sen!2slk!4v1714207907572!5m2!1sen!2slk" width="100%" height="240" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+        
+        <div class="visitor-counter text-center" style="background-color: #0b1528;">
+            <div class="container d-flex justify-content-between align-items-center">
+                <span><span data-i18n="footer_visitors">Total Visitors: </span><span id="visitorCountBadge" class="badge" style="background:#8b1c1c; padding: 5px 10px; border-radius: 5px;">0 0 1 4 5 8</span></span>
+                <span data-i18n="footer_powered">Powered by Digital Division - NWP © 2026</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="translations.js?v=20"></script>
+    <script src="portal_data.js?v=20"></script>
+    <script src="script.js?v=32"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        let id = params.get('id');
+        if (!id || (typeof OFFICIAL_DIVISIONS_DATA !== 'undefined' && !OFFICIAL_DIVISIONS_DATA[id])) {
+            if (!id) id = "head-office";
+        }
+
+        const LEGACY_PLACEHOLDER_PHONES = new Set([
+            '+94 37 222 4501', '+94 37 222 4502', '+94 37 223 1011', '+94 37 223 1012',
+            '+94 37 228 1240', '+94 37 228 1241', '+94 37 227 5001', '+94 37 227 5002',
+            '+94 37 225 1100', '+94 37 225 1101', '+94 37 226 8000', '+94 37 226 8001',
+            '+94 32 226 5214', '+94 32 226 5215', '+94 32 225 3000', '+94 32 225 3001'
+        ]);
+
+        let activeDivisionData = null;
+
+        function buildOfficialDivisionFallback(slug) {
+            if (typeof OFFICIAL_DIVISIONS_DATA === 'undefined' || !OFFICIAL_DIVISIONS_DATA[slug]) return null;
+            const ref = OFFICIAL_DIVISIONS_DATA[slug];
+            return {
+                name: { ...ref.name },
+                location: { ...ref.location },
+                address: { ...ref.address },
+                phone: ref.phone,
+                fax: ref.fax || '',
+                email: ref.email,
+                keyStaffRoles: { ...ref.keyStaffRoles },
+                banner_url: null,
+                logo_url: null,
+                staff: (ref.defaultOfficers || []).map(o => ({ ...o }))
+            };
+        }
+
+        function mergeDivisionWithOfficial(dbDiv, slug) {
+            const official = buildOfficialDivisionFallback(slug);
+            if (!official) return dbDiv;
+            if (!dbDiv) return official;
+
+            const isLegacyEmail = !dbDiv.email || /@nwpeng\.gov\.lk$/i.test(dbDiv.email.trim());
+            const isLegacyPhone = !dbDiv.phone || LEGACY_PLACEHOLDER_PHONES.has(dbDiv.phone.trim());
+            const isLegacyFax = !dbDiv.fax || LEGACY_PLACEHOLDER_PHONES.has(dbDiv.fax.trim());
+            const isLegacyAddrEn = !dbDiv.address || !dbDiv.address.en || /Dambulla Road|Madampe Road|Station Road|Kandy Road|Chilaw Road|Colombo Road|Negombo Road|Engineering Division, North Western Province/i.test(dbDiv.address.en);
+
+            return {
+                name: (dbDiv.name && dbDiv.name.en) ? dbDiv.name : official.name,
+                location: (dbDiv.location && dbDiv.location.en) ? dbDiv.location : official.location,
+                address: isLegacyAddrEn ? official.address : dbDiv.address,
+                phone: isLegacyPhone ? official.phone : dbDiv.phone,
+                fax: isLegacyFax ? official.fax : dbDiv.fax,
+                email: isLegacyEmail ? official.email : dbDiv.email,
+                keyStaffRoles: (dbDiv.key_staff && dbDiv.key_staff.en && dbDiv.key_staff.en.trim() !== '') ? dbDiv.key_staff : official.keyStaffRoles,
+                banner_url: dbDiv.banner_url || null,
+                logo_url: dbDiv.logo_url || null,
+                staff: (dbDiv.staff && dbDiv.staff.length > 0) ? dbDiv.staff : official.staff
+            };
+        }
+
+        function loadDivisionData(lang) {
+            // Render immediately from official data so there's zero blank flash & offline support works
+            const fallback = buildOfficialDivisionFallback(id);
+            if (fallback) {
+                activeDivisionData = fallback;
+                populateDynamicData(lang);
+            }
+
+            fetch(`manage_divisions.php?id=${encodeURIComponent(id)}`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success' && data.division) {
+                    activeDivisionData = mergeDivisionWithOfficial(data.division, id);
+                    populateDynamicData(localStorage.getItem('selectedLanguage') || lang);
+                }
+            })
+            .catch(err => {
+                console.warn("Using official static division directory (API unavailable):", err);
+            });
+        }
+
+        function populateDynamicData(lang) {
+            if (!activeDivisionData) return;
+            const data = activeDivisionData;
+            
+            document.getElementById('divName').innerText = (data.name && (data.name[lang] || data.name.en)) || id;
+
+            // Populate Official Contact Information Card
+            const addrEl = document.getElementById('divAddressText');
+            const phoneEl = document.getElementById('divPhoneText');
+            const faxRow = document.getElementById('divFaxRow');
+            const faxEl = document.getElementById('divFaxText');
+            const emailEl = document.getElementById('divEmailText');
+            const rolesEl = document.getElementById('divKeyStaffRolesText');
+
+            if (addrEl) {
+                const addrVal = data.address ? (data.address[lang] || data.address.en || '') : '';
+                addrEl.innerText = addrVal || '-';
+            }
+            if (phoneEl) {
+                if (data.phone) {
+                    const cleanTel = data.phone.replace(/[^0-9+]/g, '');
+                    phoneEl.innerHTML = `<a href="tel:${cleanTel}" class="div-contact-link">${data.phone}</a>`;
+                } else {
+                    phoneEl.innerText = '-';
+                }
+            }
+            if (faxRow && faxEl) {
+                if (data.fax) {
+                    faxEl.innerText = data.fax;
+                    faxRow.style.display = 'flex';
+                } else {
+                    faxRow.style.display = 'none';
+                }
+            }
+            if (emailEl) {
+                if (data.email) {
+                    emailEl.innerHTML = `<a href="mailto:${data.email}" class="div-contact-link">${data.email}</a>`;
+                } else {
+                    emailEl.innerText = '-';
+                }
+            }
+            if (rolesEl) {
+                const rolesVal = data.keyStaffRoles ? (data.keyStaffRoles[lang] || data.keyStaffRoles.en || '') : '';
+                rolesEl.innerText = rolesVal || '-';
+            }
+
+            // Highlight active pill in quick switcher
+            document.querySelectorAll('#divisionQuickSwitcher a[data-slug]').forEach(a => {
+                if (a.getAttribute('data-slug') === id) {
+                    a.classList.add('active');
+                } else {
+                    a.classList.remove('active');
+                }
+            });
+
+            // Set division logo
+            const logoContainer = document.getElementById('divLogoContainer');
+            const logoImg = document.getElementById('divLogoImg');
+            if (logoContainer && logoImg) {
+                if (data.logo_url) {
+                    logoImg.src = data.logo_url;
+                    logoContainer.style.display = 'block';
+                } else {
+                    logoContainer.style.display = 'none';
+                    logoImg.src = '';
+                }
+            }
+
+            // Set division header banner if configured
+            const headerEl = document.querySelector('.division-header');
+            if (headerEl) {
+                if (data.banner_url) {
+                    headerEl.style.background = `linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.1) 60%, rgba(0, 0, 0, 0.02) 100%), url('${data.banner_url}')`;
+                    headerEl.style.backgroundSize = 'cover';
+                    headerEl.style.backgroundPosition = 'center';
+                    headerEl.classList.add('has-banner');
+                } else {
+                    headerEl.style.background = '';
+                    headerEl.style.backgroundSize = '';
+                    headerEl.style.backgroundPosition = '';
+                    headerEl.classList.remove('has-banner');
+                }
+            }
+
+            // Populate Staff Dynamically
+            const staffContainer = document.getElementById('staffContainer');
+            if (staffContainer) {
+                staffContainer.innerHTML = '';
+                
+                if (data.staff && data.staff.length > 0) {
+                    data.staff.forEach(member => {
+                        const card = document.createElement('div');
+                        card.className = 'staff-card';
+
+                        const emailSection = member.email ? `
+                            <div style="margin-top: 8px;">
+                                <a href="mailto:${member.email}" class="div-email-link" style="color: var(--primary-light); font-weight: 500; font-size: 0.9rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                                    <i class="far fa-envelope"></i> ${member.email}
+                                </a>
+                            </div>
+                        ` : '';
+
+                        const titleText = typeof member.title === 'object' ? (member.title[lang] || member.title.en) : member.title;
+                        const nameText = (member.name_obj && typeof member.name_obj === 'object') ? (member.name_obj[lang] || member.name_obj.en || member.name) : member.name;
+
+                        card.innerHTML = `
+                            <img src="${member.photo_url ? member.photo_url : `https://ui-avatars.com/api/?name=${encodeURIComponent(nameText)}&background=random`}" alt="${nameText}" class="staff-photo">
+                            <div class="staff-details">
+                                <h4>${nameText}</h4>
+                                <div class="designation">${titleText}</div>
+                                <div class="phone" style="margin-top: 4px;"><i class="fas fa-phone"></i> ${member.phone || data.phone || ''}</div>
+                                ${emailSection}
+                            </div>
+                        `;
+                        staffContainer.appendChild(card);
+                    });
+                } else {
+                    staffContainer.innerHTML = '<p style="color:#64748b; padding:20px; text-align:center; grid-column: 1/-1;">No key staff configured for this division.</p>';
+                }
+            }
+
+            // Update document title
+            document.title = "NWP Eng Dept | " + ((data.name && (data.name[lang] || data.name.en)) || id);
+        }
+
+        // Initialize with default language (English or persisted choice)
+        let currentLang = localStorage.getItem('selectedLanguage') || 'en';
+        document.documentElement.setAttribute('lang', currentLang);
+        loadDivisionData(currentLang);
+    </script>
+</body>
+</html>

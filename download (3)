@@ -1,0 +1,53 @@
+# NWP Engineering Department - Hardened Root Security Configuration
+Options -Indexes
+ServerSignature Off
+
+# Block direct web access to internal core directory (defense in depth)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^secure_core(/|$) - [F,L,NC]
+
+    # Self-healing fallback: if an uploaded file is missing on disk, restore & serve from MySQL file vault
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^(uploads/[^/]+\.(?:pdf|docx?|xlsx?|pptx?|csv|txt|zip|jpe?g|png|gif|webp))$ download_file.php?file=$1 [L,QSA,NC]
+</IfModule>
+
+# Block access to sensitive data, scripts, backups, and hidden dotfiles
+<FilesMatch "\.(?i:sql|bak|log|ini|env|sh|ps1|cs)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "^\.(git|env|htaccess|htpasswd)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Block direct execution/access to internal setup & legacy files
+<FilesMatch "^(?i:db_config\.php|db_setup\.php|db_check\.php|fix_permissions\.php|auth\.php|members_login_db\.js)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Public security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
